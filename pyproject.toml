@@ -1,0 +1,56 @@
+[project]
+name = "x402-mock-server"
+version = "0.1.0"
+description = "A fake x402 endpoint for testing x402 payment clients — issues spec-faithful 402 challenges and accepts payments with no real crypto, no wallet, no funds. Ships a pytest fixture, an in-process context manager, and a standalone CLI server."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["x402", "ai-agents", "payments", "testing", "mock", "pytest", "fixture", "usdc", "api"]
+
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+    # The trio dogfood test runs x402-doctor against this mock. Optional —
+    # the test skips if it isn't importable.
+    "x402-doctor @ git+https://github.com/Grube82/x402-doctor",
+]
+
+[project.scripts]
+x402-mock-server = "x402_mock_server.cli:main"
+
+# Expose the pytest fixtures automatically on install.
+[project.entry-points.pytest11]
+x402_mock_server = "x402_mock_server.plugin"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["x402_mock_server"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+disallow_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+exclude = "^(tests/|examples/)"
