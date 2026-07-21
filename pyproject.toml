@@ -20,7 +20,7 @@ dev = [
     "mypy>=1.11.0",
     # The trio dogfood test runs x402-doctor against this mock. Optional —
     # the test skips if it isn't importable.
-    "x402-doctor @ git+https://github.com/Grube82/x402-doctor",
+    "x402-doctor @ git+https://github.com/Revecs/x402-doctor",
 ]
 
 [project.scripts]

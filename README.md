@@ -1,6 +1,6 @@
 # x402-mock-server
 
-[![CI](https://github.com/Grube82/x402-mock-server/actions/workflows/ci.yml/badge.svg)](https://github.com/Grube82/x402-mock-server/actions/workflows/ci.yml)
+[![CI](https://github.com/revecs-hq/x402-mock-server/actions/workflows/ci.yml/badge.svg)](https://github.com/revecs-hq/x402-mock-server/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -19,7 +19,7 @@ Testing an x402 *client* today means pointing it at a live paid endpoint and spe
 - assert on what your client did: *did it pay? which `accepts` option? how many retries?*
 - inject failures (settlement rejected, malformed challenge, facilitator timeout, …) to test your error handling
 
-The challenges it emits are validated in CI by running [x402-doctor](https://github.com/Grube82/x402-doctor) against it — so what you test against matches the spec.
+The challenges it emits are validated in CI by running [x402-doctor](https://github.com/revecs-hq/x402-doctor) against it — so what you test against matches the spec.
 
 ---
 
@@ -65,7 +65,7 @@ x402-mock-server --route "GET /report:$0.01" --port 8402 --dual-chain
 
 ## See it work
 
-The mock isn't a rough approximation — it emits the same spec-faithful `402` a correct server does. Here's [x402-doctor](https://github.com/Grube82/x402-doctor) run against a running mock:
+The mock isn't a rough approximation — it emits the same spec-faithful `402` a correct server does. Here's [x402-doctor](https://github.com/revecs-hq/x402-doctor) run against a running mock:
 
 ```
 $ x402-doctor http://localhost:8402/report
@@ -118,7 +118,7 @@ No cryptographic verification, no on-chain settlement — it's a **behavioural**
 
 ## About
 
-Built by **[Grube82](https://github.com/Grube82)** — a builder in the agentic-payments space. Part of a small x402 toolkit: **build** your endpoint with [x402-paid-api-starter](https://github.com/Grube82/x402-paid-api-starter), **verify** it with [x402-doctor](https://github.com/Grube82/x402-doctor), **test your client** with x402-mock-server.
+Built by **[Revecs](https://github.com/revecs-hq)** — a builder in the agentic-payments space. Part of a small x402 toolkit: **build** your endpoint with [x402-paid-api-starter](https://github.com/revecs-hq/x402-paid-api-starter), **verify** it with [x402-doctor](https://github.com/revecs-hq/x402-doctor), **test your client** with x402-mock-server.
 
 ## Contributing & security
 
@@ -126,4 +126,4 @@ Issues and PRs welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). For vulnerabi
 
 ## License
 
-MIT © Grube82 — see [LICENSE](LICENSE).
+MIT © Revecs — see [LICENSE](LICENSE).

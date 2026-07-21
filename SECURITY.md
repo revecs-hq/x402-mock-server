@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please **do not** open a public issue for security vulnerabilities. Use GitHub's
-private [**Report a vulnerability**](https://github.com/Grube82/x402-mock-server/security/advisories/new)
+private [**Report a vulnerability**](https://github.com/revecs-hq/x402-mock-server/security/advisories/new)
 flow instead.
 
 ## Security model
