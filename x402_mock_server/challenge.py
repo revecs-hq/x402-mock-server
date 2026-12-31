@@ -25,8 +25,11 @@ def build_accepts(config: MockConfig, route: MockRoute) -> list[dict[str, Any]]:
             "network": network,
             "payTo": config.pay_to_evm if network.startswith("eip155:") else config.pay_to_solana,
             "amount": amount,
+            "maxTimeoutSeconds": 60,
             "asset": USDC_BASE if network.startswith("eip155:") else "USDC",
         }
+        if network.startswith("eip155:"):
+            entry["extra"] = {"name": "USD Coin", "version": "2"}
         accepts.append(entry)
     return accepts
 
@@ -91,16 +94,16 @@ def build_manifest(config: MockConfig, base_url: str = "") -> dict[str, Any]:
     return {"x402Version": 2, "network": "mock", "asset": "USDC", "resources": resources}
 
 
-def fake_receipt(network: str) -> dict[str, str]:
+def fake_receipt(network: str) -> dict[str, Any]:
     """Build a fake settlement receipt (for the ``PAYMENT-RESPONSE`` header)."""
     return {
-        "success": "true",
-        "transaction": "0xmocktx0000000000000000000000000000000000000000000000000000000402",
+        "success": True,
+        "transaction": "0x" + "00" * 30 + "0402",
         "network": network,
         "payer": "0x0000000000000000000000000000000000000abc",
     }
 
 
-def encode_receipt(receipt: dict[str, str]) -> str:
+def encode_receipt(receipt: dict[str, Any]) -> str:
     """Base64-encode a receipt for the ``PAYMENT-RESPONSE`` header."""
     return base64.b64encode(json.dumps(receipt).encode("utf-8")).decode("ascii")

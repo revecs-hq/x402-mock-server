@@ -57,9 +57,28 @@ with serve(MockConfig(routes={"GET /report": MockRoute(price="$0.01")})) as mock
 ### As a standalone server (any language)
 
 ```bash
-x402-mock-server --route "GET /report:$0.01" --port 8402 --dual-chain
+x402-mock-server --route 'GET /report:$0.01' --port 8402 --dual-chain
 # now point your TypeScript / Rust / Go client at http://localhost:8402/report
 ```
+
+To exercise the Base offer with a real client, leave the mock running. In a second Bash terminal with Node.js 22.12+ and npm, run [Sato Agent in practice mode](https://github.com/satohubai/sato-agent/blob/v0.8.0/docs/practice.md) against the loopback URL. The single quotes in the server command keep Bash from expanding `$0`.
+
+```bash
+(
+  set -e
+  demo_home=$(mktemp -d)
+  trap 'rm -rf -- "$demo_home"' EXIT
+  export SATO_AGENT_HOME="$demo_home"
+  practice_buyer() { npx -y --ignore-scripts sato-agent@0.8.0 "$@"; }
+  practice_buyer practice start --json >/dev/null
+  for attempt in 1 2; do
+    practice_buyer pay http://127.0.0.1:8402/report --chain base --practice --job-id report-1 --json
+  done
+)
+```
+
+Look for `settled: true` in the simulated result and `existing: true` on retry. The client reuses its saved job. Only one GET carrying a payment header reaches the mock. No funds or real settlement are involved.
+
 
 ---
 
