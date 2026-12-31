@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import base64
+import json
+import re
+
 import httpx
 import pytest
 
@@ -19,6 +23,10 @@ def test_issues_spec_faithful_402() -> None:
         body = r.json()
         assert body["x402Version"] == 2
         assert body["accepts"][0]["network"] == "eip155:8453"
+        offer = json.loads(base64.b64decode(r.headers["payment-required"]))["accepts"][0]
+        assert offer == body["accepts"][0]
+        assert type(offer["maxTimeoutSeconds"]) is int and offer["maxTimeoutSeconds"] > 0
+        assert offer["extra"] == {"name": "USD Coin", "version": "2"}
 
 
 def test_accepts_payment_and_records() -> None:
@@ -28,6 +36,10 @@ def test_accepts_payment_and_records() -> None:
         r = httpx.get(mock.url("/report"), headers=_PAY)  # pay
         assert r.status_code == 200
         assert "payment-response" in {k.lower() for k in r.headers}
+        receipt = json.loads(base64.b64decode(r.headers["payment-response"]))
+        assert receipt["success"] is True
+        assert receipt["network"] == "eip155:8453"
+        assert re.fullmatch(r"0x[0-9a-fA-F]{64}", receipt["transaction"])
         mock.assert_paid("/report")
         assert len(mock.requests) == 2
 
